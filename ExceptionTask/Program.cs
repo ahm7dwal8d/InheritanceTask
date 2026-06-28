@@ -31,19 +31,26 @@ internal class Program
         Console.Write("Enter A String:");
         string input = Console.ReadLine();
         string[] words = input.Split(' ');
-
-        foreach (var item in words)
+        try
         {
-            foreach (char item1 in vowelsChars)
+            foreach (var item in words)
             {
-               if (item.Contains(item1.ToString()))
+                foreach (char item1 in vowelsChars)
                 {
-                    Console.WriteLine("This text contains vowels.");
-                }   else
-                {
-                    Console.WriteLine("This text does not contain vowels.");
+                    if (item.Contains(item1.ToString()))
+                    {
+                        Console.WriteLine("This text contains vowels.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("This text does not contain vowels.");
+                    }
                 }
             }
+        }
+        catch (Exception ex) {
+
+            Console.WriteLine(ex.Message);
         }
     }
     static void Main(string[] args)
